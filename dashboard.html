@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        table {
+            background: white;
+            border-collapse: collapse;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        button {
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Company Dashboard</h2>
+
+<a href="/logout"><button>Logout</button></a>
+
+<form method="post" enctype="multipart/form-data">
+    <br>
+    <textarea name="jd" placeholder="Paste Job Description" required></textarea><br><br>
+    <input type="file" name="resumes" multiple required><br><br>
+    <button type="submit">Analyze</button>
+</form>
+
+<hr>
+
+{% if results %}
+<h3>Candidate Results</h3>
+
+<table>
+    <tr>
+        <th>Candidate</th>
+        <th>Score</th>
+        <th>Status</th>
+    </tr>
+
+    {% for c in results %}
+    <tr>
+        <td>{{ c.email }}</td>
+        <td>{{ "%.2f"|format(c.score) }}</td>
+        <td>{{ c.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<a href="/send-emails"><button>Send Emails</button></a>
+
+</body>
+</html>
